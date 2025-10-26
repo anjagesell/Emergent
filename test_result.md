@@ -177,6 +177,18 @@ backend:
         agent: "testing"
         comment: "✅ PASS: PATCH endpoint fully functional. Successfully tested: 1) Status update (status_processed=true/false), 2) Notes update with German umlauts and special characters, 3) Combined parameter updates, 4) Data persistence verification via GET, 5) Proper 404 error for non-existent IDs. Fixed HTTPException handling to return correct 404 status codes. All 5/5 tests passed."
 
+  - task: "Remove marital_status and number_of_children fields from backend models"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Removed marital_status and number_of_children fields from both JobApplication and JobApplicationCreate Pydantic models. Backend restarted successfully."
+
 frontend:
   - task: "Job Application Form on Stellenangebote Page"
     implemented: true
