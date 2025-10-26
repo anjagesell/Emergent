@@ -46,7 +46,6 @@ function App() {
     about_yourself: '',
     qualifications: '',
     empathic_abilities: '',
-    number_of_children: '',
     why_work_here: '',
     photo: ''
   });
