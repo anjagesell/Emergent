@@ -849,11 +849,6 @@ function App() {
                                       : application.position}
                                   </td>
                                   <td>
-                                    {application.marital_status === 'married' 
-                                      ? (language === 'de' ? 'Verheiratet' : 'Married')
-                                      : (language === 'de' ? 'Unverheiratet' : 'Unmarried')}
-                                  </td>
-                                  <td>
                                     {application.number_of_children === 'none' 
                                       ? '0' : application.number_of_children}
                                   </td>
