@@ -38,7 +38,6 @@ function App() {
     email: '',
     phone: '',
     position: '',
-    marital_status: '',
     foreign_languages: '',
     drivers_license: '',
     employment_type: '',
