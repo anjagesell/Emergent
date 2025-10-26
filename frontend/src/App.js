@@ -851,7 +851,10 @@ function App() {
                                   </td>
                                   <td>
                                     {application.number_of_children === 'none' 
-                                      ? '0' : application.number_of_children}
+                                      ? '0' 
+                                      : application.number_of_children === 'rather_not_say'
+                                      ? (language === 'de' ? 'Keine Angabe' : 'Rather not say')
+                                      : application.number_of_children}
                                   </td>
                                   <td className="languages-cell">{application.foreign_languages || '-'}</td>
                                   <td>
