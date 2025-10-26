@@ -1462,6 +1462,21 @@ function App() {
                       <div className="form-group">
                         <label className="form-label">
                           {language === 'de' ? 'Anzahl der Kinder' : 'Number of Children'} <span className="required">*</span>
+                          <span 
+                            className="info-icon-circle"
+                            onClick={() => setShowChildrenTooltip(!showChildrenTooltip)}
+                            onMouseEnter={() => setShowChildrenTooltip(true)}
+                            onMouseLeave={() => setShowChildrenTooltip(false)}
+                          >
+                            ?
+                          </span>
+                          {showChildrenTooltip && (
+                            <span className="tooltip-box">
+                              {language === 'de' 
+                                ? 'Wir fragen dies, damit wir Kinderplätze in unserer Firmen-Kita reservieren können.'
+                                : 'We ask this so we can reserve children\'s seats in our company daycare (Firmen Kita).'}
+                            </span>
+                          )}
                         </label>
                         <select 
                           className="form-input"
@@ -1476,6 +1491,7 @@ function App() {
                           <option value="3">3</option>
                           <option value="4">4</option>
                           <option value="5+">{language === 'de' ? '5 oder mehr' : '5 or more'}</option>
+                          <option value="rather_not_say">{language === 'de' ? 'Möchte ich nicht sagen' : 'Rather not say'}</option>
                         </select>
                       </div>
                       
