@@ -70,7 +70,6 @@ class JobApplication(BaseModel):
     email: EmailStr
     phone: str
     position: str
-    marital_status: str
     foreign_languages: str
     drivers_license: str
     employment_type: str
@@ -92,7 +91,6 @@ class JobApplicationCreate(BaseModel):
     email: EmailStr
     phone: str
     position: str
-    marital_status: str
     foreign_languages: str
     drivers_license: str
     employment_type: str
