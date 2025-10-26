@@ -207,7 +207,7 @@ function App() {
           about_yourself: '',
           qualifications: '',
           empathic_abilities: '',
-          number_of_children: '',
+          foreign_languages: '',
           why_work_here: '',
           photo: ''
         });
