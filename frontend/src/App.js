@@ -845,15 +845,6 @@ function App() {
                                       ? (language === 'de' ? 'Ehrenamtlich' : 'Volunteer')
                                       : application.position}
                                   </td>
-                                  <td>
-                                    {application.marital_status === 'married' 
-                                      ? (language === 'de' ? 'Verheiratet' : 'Married')
-                                      : (language === 'de' ? 'Unverheiratet' : 'Unmarried')}
-                                  </td>
-                                  <td>
-                                    {application.number_of_children === 'none' 
-                                      ? '0' : application.number_of_children}
-                                  </td>
                                   <td className="languages-cell">{application.foreign_languages || '-'}</td>
                                   <td>
                                     {application.drivers_license === 'yes' 
