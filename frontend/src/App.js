@@ -1321,21 +1321,6 @@ function App() {
                       <div className="form-row">
                         <div className="form-group">
                           <label className="form-label">
-                            {language === 'de' ? 'Familienstand' : 'Marital Status'} <span className="required">*</span>
-                          </label>
-                          <select 
-                            className="form-input"
-                            value={jobFormData.marital_status}
-                            onChange={(e) => setJobFormData({...jobFormData, marital_status: e.target.value})}
-                            required
-                          >
-                            <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
-                            <option value="married">{language === 'de' ? 'Verheiratet' : 'Married'}</option>
-                            <option value="unmarried">{language === 'de' ? 'Unverheiratet' : 'Unmarried'}</option>
-                          </select>
-                        </div>
-                        <div className="form-group">
-                          <label className="form-label">
                             {language === 'de' ? 'Fremdsprachen (außer Deutsch)' : 'Foreign Languages (besides German)'} <span className="required">*</span>
                           </label>
                           <input 
