@@ -52,6 +52,7 @@ function App() {
   });
   const [jobFormSubmitted, setJobFormSubmitted] = useState(false);
   const [jobFormError, setJobFormError] = useState('');
+  const [showChildrenTooltip, setShowChildrenTooltip] = useState(false);
   
   // Intern section state
   const [isInternAuthenticated, setIsInternAuthenticated] = useState(false);
