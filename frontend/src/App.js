@@ -779,8 +779,6 @@ function App() {
                                 <th>Email</th>
                                 <th>{language === 'de' ? 'Telefon' : 'Phone'}</th>
                                 <th>{language === 'de' ? 'Position' : 'Position'}</th>
-                                <th>{language === 'de' ? 'Familienstand' : 'Marital Status'}</th>
-                                <th>{language === 'de' ? 'Kinder' : 'Children'}</th>
                                 <th>{language === 'de' ? 'Fremdsprachen' : 'Languages'}</th>
                                 <th>{language === 'de' ? 'Führerschein' : 'License'}</th>
                                 <th>{language === 'de' ? 'Beschäftigungsart' : 'Employment'}</th>
