@@ -265,7 +265,64 @@ test_plan:
   test_all: false
   test_priority: "high_first"
 
+backend:
+  - task: "Remove Familienstand field from job application"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Removed marital_status field from JobApplication and JobApplicationCreate Pydantic models. Backend no longer expects or stores this field."
+      - working: true
+        agent: "main"
+        comment: "Successfully removed marital_status from backend models. Backend restarted successfully."
+
+frontend:
+  - task: "Remove Familienstand field from job application form"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Removed marital_status from: 1) Initial state (jobFormData), 2) Form validation logic, 3) Form reset logic, 4) Admin table header, 5) Admin table data display, 6) Actual form field (dropdown with Verheiratet/Unverheiratet options)"
+      - working: true
+        agent: "main"
+        comment: "Successfully removed Familienstand field from job application form. Verified via screenshot - field no longer appears. Form now shows only Fremdsprachen field in that row."
+
 agent_communication:
+  - agent: "main"
+    message: |
+      ✅ FAMILIENSTAND FIELD REMOVAL COMPLETE
+      
+      Successfully removed "Familienstand" (Marital Status) field from job application feature:
+      
+      Backend Changes (server.py):
+      - Removed marital_status field from JobApplication Pydantic model (line 73)
+      - Removed marital_status field from JobApplicationCreate Pydantic model (line 95)
+      - Backend restarted successfully
+      
+      Frontend Changes (App.js):
+      - Removed marital_status from initial jobFormData state (line 41)
+      - Removed marital_status validation from handleJobApplicationSubmit (line 162)
+      - Removed marital_status from form reset logic (line 203)
+      - Removed "Familienstand" table header from Admin section (line 783)
+      - Removed marital_status data cell display from Admin table (lines 851-855)
+      - Removed entire form-group div containing Familienstand dropdown with Verheiratet/Unverheiratet options (lines 1328-1342)
+      
+      Verification:
+      - Screenshot taken showing form without Familienstand field
+      - "Fremdsprachen (außer Deutsch)" field now stands alone in its row
+      - Form flows correctly from Position → Fremdsprachen → Führerschein → etc.
+      
+      The Familienstand field and all its answer options (Verheiratet/Unmarried) have been completely removed from the application.
   - agent: "main"
     message: |
       Implementation complete for job application feature:
