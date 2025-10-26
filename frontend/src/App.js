@@ -1360,6 +1360,24 @@ function App() {
                       <div className="form-row">
                         <div className="form-group">
                           <label className="form-label">
+                            {language === 'de' ? 'Beschäftigungsart' : 'Employment Type'} <span className="required">*</span>
+                          </label>
+                          <select 
+                            className="form-input"
+                            value={jobFormData.employment_type}
+                            onChange={(e) => setJobFormData({...jobFormData, employment_type: e.target.value})}
+                            required
+                          >
+                            <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
+                            <option value="fulltime">{language === 'de' ? 'Vollzeit' : 'Full-time'}</option>
+                            <option value="parttime">{language === 'de' ? 'Teilzeit' : 'Part-time'}</option>
+                            <option value="internship">{language === 'de' ? 'Praktikum' : 'Internship'}</option>
+                            <option value="volunteer">{language === 'de' ? 'Ehrenamtlich' : 'Volunteer'}</option>
+                            <option value="under3hrs">{language === 'de' ? 'Unter 3 Stunden pro Tag' : 'Under 3 hrs a day'}</option>
+                          </select>
+                        </div>
+                        <div className="form-group">
+                          <label className="form-label">
                             {language === 'de' ? 'Bevorzugte Schicht' : 'Preferred Shift'} <span className="required">*</span>
                           </label>
                           <select 
@@ -1373,6 +1391,9 @@ function App() {
                             <option value="evening">{language === 'de' ? 'Spätschicht' : 'Evening shift'}</option>
                           </select>
                         </div>
+                      </div>
+                      
+                      <div className="form-row">
                         <div className="form-group">
                           <label className="form-label">
                             {language === 'de' ? 'Arbeitstage-Präferenz' : 'Work Days Preference'} <span className="required">*</span>
