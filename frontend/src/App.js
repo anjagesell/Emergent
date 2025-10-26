@@ -164,7 +164,7 @@ function App() {
         !jobFormData.drivers_license || !jobFormData.employment_type ||
         !jobFormData.preferred_shift || !jobFormData.work_days_preference ||
         !jobFormData.about_yourself || !jobFormData.qualifications || 
-        !jobFormData.empathic_abilities || !jobFormData.number_of_children || 
+        !jobFormData.empathic_abilities || 
         !jobFormData.why_work_here) {
       setJobFormError(language === 'de' 
         ? 'Bitte füllen Sie alle Pflichtfelder aus.' 
