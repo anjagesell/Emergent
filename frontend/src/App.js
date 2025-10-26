@@ -1462,26 +1462,6 @@ function App() {
                       
                       <div className="form-group">
                         <label className="form-label">
-                          {language === 'de' ? 'Anzahl der Kinder' : 'Number of Children'} <span className="required">*</span>
-                        </label>
-                        <select 
-                          className="form-input"
-                          value={jobFormData.number_of_children}
-                          onChange={(e) => setJobFormData({...jobFormData, number_of_children: e.target.value})}
-                          required
-                        >
-                          <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
-                          <option value="none">{language === 'de' ? 'Keine' : 'None'}</option>
-                          <option value="1">1</option>
-                          <option value="2">2</option>
-                          <option value="3">3</option>
-                          <option value="4">4</option>
-                          <option value="5+">{language === 'de' ? '5 oder mehr' : '5 or more'}</option>
-                        </select>
-                      </div>
-                      
-                      <div className="form-group">
-                        <label className="form-label">
                           {language === 'de' ? 'Warum möchten Sie bei OCTA arbeiten?' : 'Why do you want to work at OCTA?'} <span className="required">*</span>
                         </label>
                         <textarea 
