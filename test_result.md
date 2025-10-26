@@ -284,7 +284,9 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Remove marital_status and number_of_children fields from backend models"
+    - "Remove marital_status and number_of_children fields from job form"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
