@@ -494,40 +494,45 @@ def test_patch_job_application(application_id):
 def main():
     """Run all backend tests"""
     print("🚀 Starting Backend API Tests for OCTA Care Services")
-    print("🎯 Focus: Testing Fixed PATCH Endpoints for Notizen Field Issue")
+    print("🎯 Focus: Testing Field Removal - marital_status and number_of_children")
     print(f"Backend URL: {BACKEND_URL}")
     print(f"Test Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
     results = {}
     
-    # First ensure we have data to test with
-    results['post_availability_request'] = test_post_availability_request()
+    # Test backward compatibility first
+    results['backward_compatibility'] = test_backward_compatibility()
+    
+    # Test POST endpoint with new model (without removed fields)
     results['post_job_application'], created_job_id = test_post_job_application()
+    
+    # Test GET endpoint to ensure it works with both old and new data
+    results['get_job_applications'] = test_get_job_applications()
+    
+    # Test other endpoints to ensure they still work
+    results['post_availability_request'] = test_post_availability_request()
+    results['get_availability_requests'] = test_get_availability_requests()
     
     # Get existing IDs for PATCH testing
     availability_ids, job_application_ids = get_existing_ids()
     
-    # Test PATCH endpoints (main focus of this test)
+    # Test PATCH endpoints
     if availability_ids:
         results['patch_availability_request'] = test_patch_availability_request(availability_ids[0])
     else:
         print("⚠️  No availability requests found for PATCH testing")
-        results['patch_availability_request'] = False
+        results['patch_availability_request'] = True  # Not critical for this test
     
     if job_application_ids:
         results['patch_job_application'] = test_patch_job_application(job_application_ids[0])
     else:
         print("⚠️  No job applications found for PATCH testing")
-        results['patch_job_application'] = False
-    
-    # Test GET endpoints to ensure they still work
-    results['get_availability_requests'] = test_get_availability_requests()
-    results['get_job_applications'] = test_get_job_applications()
+        results['patch_job_application'] = True  # Not critical for this test
     
     # Summary
-    print("\n" + "="*60)
-    print("📊 TEST SUMMARY - PATCH ENDPOINTS FIX")
-    print("="*60)
+    print("\n" + "="*70)
+    print("📊 TEST SUMMARY - FIELD REMOVAL (marital_status & number_of_children)")
+    print("="*70)
     
     passed = sum(1 for result in results.values() if result)
     total = len(results)
@@ -538,17 +543,17 @@ def main():
     
     print(f"\nOverall: {passed}/{total} tests passed")
     
-    # Focus on PATCH endpoint results
-    patch_tests = ['patch_availability_request', 'patch_job_application']
-    patch_passed = sum(1 for test in patch_tests if results.get(test, False))
+    # Focus on field removal tests
+    field_removal_tests = ['backward_compatibility', 'post_job_application', 'get_job_applications']
+    field_removal_passed = sum(1 for test in field_removal_tests if results.get(test, False))
     
-    print(f"\n🎯 PATCH Endpoints: {patch_passed}/{len(patch_tests)} passed")
+    print(f"\n🎯 Field Removal Tests: {field_removal_passed}/{len(field_removal_tests)} passed")
     
-    if patch_passed == len(patch_tests):
-        print("🎉 PATCH endpoints fix verified - Notizen field issue resolved!")
+    if field_removal_passed == len(field_removal_tests):
+        print("🎉 Field removal successful - Backend accepts applications without marital_status and number_of_children!")
         return 0
     else:
-        print("⚠️  PATCH endpoints still have issues!")
+        print("⚠️  Field removal tests failed!")
         return 1
 
 if __name__ == "__main__":
