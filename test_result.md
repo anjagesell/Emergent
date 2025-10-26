@@ -179,15 +179,18 @@ backend:
 
   - task: "Remove marital_status and number_of_children fields from backend models"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Removed marital_status and number_of_children fields from both JobApplication and JobApplicationCreate Pydantic models. Backend restarted successfully."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASS: Field removal successful! Comprehensive testing completed: 1) POST /api/job-applications accepts applications without marital_status and number_of_children fields, 2) GET /api/job-applications retrieves applications correctly, 3) Backward compatibility verified - existing applications don't cause errors, 4) Tested with exact sample data from review request - all fields properly handled, 5) Confirmed removed fields are not present in new applications, 6) All PATCH endpoints still working correctly. Backend models successfully updated and fully functional."
 
 frontend:
   - task: "Job Application Form on Stellenangebote Page"
