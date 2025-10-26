@@ -1329,21 +1329,6 @@ function App() {
                       <div className="form-row">
                         <div className="form-group">
                           <label className="form-label">
-                            {language === 'de' ? 'Familienstand' : 'Marital Status'} <span className="required">*</span>
-                          </label>
-                          <select 
-                            className="form-input"
-                            value={jobFormData.marital_status}
-                            onChange={(e) => setJobFormData({...jobFormData, marital_status: e.target.value})}
-                            required
-                          >
-                            <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
-                            <option value="married">{language === 'de' ? 'Verheiratet' : 'Married'}</option>
-                            <option value="unmarried">{language === 'de' ? 'Unverheiratet' : 'Unmarried'}</option>
-                          </select>
-                        </div>
-                        <div className="form-group">
-                          <label className="form-label">
                             {language === 'de' ? 'Fremdsprachen (außer Deutsch)' : 'Foreign Languages (besides German)'} <span className="required">*</span>
                           </label>
                           <input 
@@ -1355,9 +1340,6 @@ function App() {
                             required 
                           />
                         </div>
-                      </div>
-                      
-                      <div className="form-row">
                         <div className="form-group">
                           <label className="form-label">
                             {language === 'de' ? 'Führerschein' : 'Driver\'s License'} <span className="required">*</span>
@@ -1371,24 +1353,6 @@ function App() {
                             <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
                             <option value="yes">{language === 'de' ? 'Ja' : 'Yes'}</option>
                             <option value="no">{language === 'de' ? 'Nein' : 'No'}</option>
-                          </select>
-                        </div>
-                        <div className="form-group">
-                          <label className="form-label">
-                            {language === 'de' ? 'Beschäftigungsart' : 'Employment Type'} <span className="required">*</span>
-                          </label>
-                          <select 
-                            className="form-input"
-                            value={jobFormData.employment_type}
-                            onChange={(e) => setJobFormData({...jobFormData, employment_type: e.target.value})}
-                            required
-                          >
-                            <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
-                            <option value="fulltime">{language === 'de' ? 'Vollzeit' : 'Full-time'}</option>
-                            <option value="parttime">{language === 'de' ? 'Teilzeit' : 'Part-time'}</option>
-                            <option value="internship">{language === 'de' ? 'Praktikum' : 'Internship'}</option>
-                            <option value="volunteer">{language === 'de' ? 'Ehrenamtlich' : 'Volunteer'}</option>
-                            <option value="under3hrs">{language === 'de' ? 'Unter 3 Stunden pro Tag' : 'Under 3 hrs a day'}</option>
                           </select>
                         </div>
                       </div>
