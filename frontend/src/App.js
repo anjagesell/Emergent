@@ -1464,7 +1464,7 @@ function App() {
                       
                       <div className="form-group">
                         <label className="form-label">
-                          {language === 'de' ? 'Anzahl der Kinder' : 'Number of Children'} <span className="required">*</span>
+                          {language === 'de' ? 'Anzahl der Kinder' : 'Number of Children'}
                           <span 
                             className="info-icon-circle"
                             onClick={() => setShowChildrenTooltip(!showChildrenTooltip)}
@@ -1485,7 +1485,6 @@ function App() {
                           className="form-input"
                           value={jobFormData.number_of_children}
                           onChange={(e) => setJobFormData({...jobFormData, number_of_children: e.target.value})}
-                          required
                         >
                           <option value="">{language === 'de' ? 'Bitte wählen...' : 'Please select...'}</option>
                           <option value="none">{language === 'de' ? 'Keine' : 'None'}</option>
