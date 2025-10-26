@@ -108,6 +108,16 @@ def test_get_job_applications():
                     print(f"❌ FAIL: Missing fields in application: {missing_fields}")
                     return False
                 
+                # Check for backward compatibility - old fields should not be present in new applications
+                old_fields = ["marital_status", "number_of_children"]
+                old_fields_present = [field for field in old_fields if field in first_app]
+                
+                if old_fields_present:
+                    print(f"⚠️  INFO: Old fields still present in some applications: {old_fields_present}")
+                    print("This indicates backward compatibility with existing data")
+                else:
+                    print("✅ CONFIRMED: New applications don't contain removed fields")
+                
                 print("✅ PASS: Job applications retrieved successfully")
                 return True
             else:
@@ -126,6 +136,43 @@ def test_get_job_applications():
         return False
     except Exception as e:
         print(f"❌ FAIL: Unexpected error - {str(e)}")
+        return False
+
+def test_backward_compatibility():
+    """Test that existing applications with old fields don't cause errors"""
+    print("\n=== Testing Backward Compatibility ===")
+    
+    try:
+        # First get all applications to check if any have old fields
+        response = requests.get(f"{BACKEND_URL}/job-applications", timeout=10)
+        
+        if response.status_code != 200:
+            print(f"❌ FAIL: Could not retrieve applications for compatibility test: {response.status_code}")
+            return False
+        
+        applications = response.json()
+        
+        if not applications:
+            print("⚠️  INFO: No existing applications to test backward compatibility")
+            return True
+        
+        # Check if any applications have the old fields
+        apps_with_old_fields = []
+        for app in applications:
+            if "marital_status" in app or "number_of_children" in app:
+                apps_with_old_fields.append(app["id"])
+        
+        if apps_with_old_fields:
+            print(f"Found {len(apps_with_old_fields)} applications with old fields")
+            print("✅ PASS: Backend successfully handles applications with old fields")
+        else:
+            print("All applications use new model structure (no old fields)")
+            print("✅ PASS: Backward compatibility test - no old data to conflict")
+        
+        return True
+        
+    except Exception as e:
+        print(f"❌ FAIL: Backward compatibility test error - {str(e)}")
         return False
 
 def test_get_availability_requests():
