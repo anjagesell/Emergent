@@ -70,7 +70,6 @@ class JobApplication(BaseModel):
     email: EmailStr
     phone: str
     position: str
-    marital_status: str
     foreign_languages: str
     drivers_license: str
     employment_type: str
@@ -79,7 +78,6 @@ class JobApplication(BaseModel):
     about_yourself: str
     qualifications: str
     empathic_abilities: str
-    number_of_children: str
     why_work_here: str
     photo: Optional[str] = None  # Base64 encoded photo
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
