@@ -268,6 +268,39 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: |
+      🔧 FIELD REMOVAL - Familienstand and Number of Children
+      
+      Removed two fields from job application form as requested:
+      
+      Backend Changes (/app/backend/server.py):
+      1. Removed `marital_status: str` from JobApplication model
+      2. Removed `number_of_children: str` from JobApplication model
+      3. Removed `marital_status: str` from JobApplicationCreate model
+      4. Removed `number_of_children: str` from JobApplicationCreate model
+      
+      Frontend Changes (/app/frontend/src/App.js):
+      1. Removed `number_of_children` from initial jobFormData state
+      2. Removed `number_of_children` from form reset state
+      3. Removed "Familienstand" (Marital Status) form field and select dropdown
+      4. Removed "Anzahl der Kinder" (Number of Children) form field and select dropdown
+      5. Removed marital_status table cell from Admin/Bewerbungen table
+      6. Removed number_of_children table cell from Admin/Bewerbungen table
+      
+      Form Layout Updated:
+      - Fremdsprachen field now paired with Führerschein field (both in same row)
+      - Employment Type field now paired with Preferred Shift field
+      - Work Days Preference field now standalone in its row
+      
+      Backend restarted successfully - ready for testing.
+      
+      Testing Plan:
+      1. Test job application form submission without marital_status and number_of_children
+      2. Verify form validation still works
+      3. Verify data saves correctly to MongoDB without those fields
+      4. Verify Admin section displays applications correctly without those columns
+      5. Verify existing applications with old fields don't cause errors
+  - agent: "main"
+    message: |
       Implementation complete for job application feature:
       
       Backend Changes:
