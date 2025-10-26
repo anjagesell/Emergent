@@ -265,6 +265,18 @@ frontend:
         agent: "testing"
         comment: "✅ PASS: CRITICAL FIX VERIFIED - Notizen field in Bewerbungen tab working perfectly! Successfully tested: 1) Status checkbox toggle working, 2) Notizen field accepts German characters (äöüß) and special characters (€@#!), 3) NO RED ERROR MESSAGES appear, 4) Text persists correctly, 5) API calls to PATCH /api/job-applications/{id} working correctly. Original user-reported issue RESOLVED."
 
+  - task: "Remove marital_status and number_of_children fields from job form"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Removed both fields from: 1) jobFormData state initialization, 2) Form reset logic, 3) Familienstand form field section, 4) Number of children form field section, 5) Admin table display cells for both fields. Form layout reorganized accordingly."
+
 metadata:
   created_by: "main_agent"
   version: "1.0"
