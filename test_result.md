@@ -103,12 +103,12 @@
 #====================================================================================================
 
 user_problem_statement: |
-  OCTA care services website with job application feature:
-  1. Job application form on Stellenangebote page
-  2. Form submissions should be saved to database
-  3. After submission, user should see thank you message
-  4. Applications should appear in Intern section under "Bewerbungen" tab
-  5. Intern section should have tabs for "Verfügbarkeitsanfragen" and "Bewerbungen"
+  OCTA care services website - Embed videos in Z7 (Betreutes Wohnen / Assisted Living) page:
+  1. Embed German video: "Tiny Home Serenity.mp4" on Z7 page for German language
+  2. Embed English video: "Tiny Home Serenity ENG.mp4" on Z7 page for English language
+  3. Videos should appear after the main text (fullText section), centered
+  4. Videos should be click-to-play (no autoplay), with visible controls
+  5. Videos should switch based on selected language
 
 backend:
   - task: "Job Application API - POST /api/job-applications"
