@@ -178,6 +178,42 @@ backend:
         comment: "✅ PASS: PATCH endpoint fully functional. Successfully tested: 1) Status update (status_processed=true/false), 2) Notes update with German umlauts and special characters, 3) Combined parameter updates, 4) Data persistence verification via GET, 5) Proper 404 error for non-existent IDs. Fixed HTTPException handling to return correct 404 status codes. All 5/5 tests passed."
 
 frontend:
+  - task: "Z7 Video Embedding - German Version"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added video embedding for Z7 page. Video element displays after fullText section, centered with flexbox. German video URL: https://customer-assets.emergentagent.com/job_octa-care-platform/artifacts/y9c2kfjv_Tiny%20Home%20Serenity.mp4. Video has controls, no autoplay, conditional rendering only for Z7 category."
+      
+  - task: "Z7 Video Embedding - English Version"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added language-aware video switching. English video URL: https://customer-assets.emergentagent.com/job_octa-care-platform/artifacts/z5tb7rsi_Tiny%20Home%20Serenity%20ENG.mp4. Video switches based on language state, using key prop for re-rendering."
+        
+  - task: "Z7 Video Styling"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.css"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added CSS for .z7-video-section (centered, flexbox, margins) and .z7-video (max-width 800px, responsive, rounded corners, shadow). Added responsive mobile styles with reduced padding and margins."
+
   - task: "Job Application Form on Stellenangebote Page"
     implemented: true
     working: true
