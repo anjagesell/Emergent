@@ -296,7 +296,10 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Z7 Video Embedding - German Version"
+    - "Z7 Video Embedding - English Version"
+    - "Z7 Video Styling"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
