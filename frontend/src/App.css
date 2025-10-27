@@ -338,6 +338,24 @@ body {
   margin-bottom: 0;
 }
 
+/* Z7 Video Section */
+.z7-video-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2.5rem 0;
+  padding: 1rem;
+}
+
+.z7-video {
+  max-width: 800px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 31, 63, 0.15);
+  background-color: #000;
+}
+
 /* Home Content */
 .home-content {
   position: relative;
