@@ -518,6 +518,31 @@ body {
   border: 3px solid #001f3f;
 }
 
+/* Z7 Video Section */
+.z7-video-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.z7-video {
+  max-width: 800px;
+  width: 100%;
+  border: 3px solid #001f3f;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments for Z7 video */
+@media (max-width: 768px) {
+  .z7-video {
+    max-width: 100%;
+  }
+}
+
 /* Services Section */
 .services-section {
   background-color: #f8f9fa;
