@@ -1200,6 +1200,28 @@ function App() {
                 </div>
               )}
               
+              {/* Video Section for Z7 (Betreutes Wohnen / Assisted Living) */}
+              {activeCategory === 'z7' && (
+                <div className="z7-video-section">
+                  <video 
+                    controls
+                    className="z7-video"
+                    key={language}
+                  >
+                    <source 
+                      src={language === 'de' 
+                        ? "https://customer-assets.emergentagent.com/job_octa-care-platform/artifacts/y9c2kfjv_Tiny%20Home%20Serenity.mp4"
+                        : "https://customer-assets.emergentagent.com/job_octa-care-platform/artifacts/z5tb7rsi_Tiny%20Home%20Serenity%20ENG.mp4"
+                      } 
+                      type="video/mp4" 
+                    />
+                    {language === 'de' 
+                      ? 'Ihr Browser unterstützt das Video-Tag nicht.' 
+                      : 'Your browser does not support the video tag.'}
+                  </video>
+                </div>
+              )}
+              
               <div className="services-section">
                 <h3 className="services-title">{t.servicesHeading}</h3>
                 <ul className="services-list">
