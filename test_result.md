@@ -178,6 +178,18 @@ backend:
         comment: "✅ PASS: PATCH endpoint fully functional. Successfully tested: 1) Status update (status_processed=true/false), 2) Notes update with German umlauts and special characters, 3) Combined parameter updates, 4) Data persistence verification via GET, 5) Proper 404 error for non-existent IDs. Fixed HTTPException handling to return correct 404 status codes. All 5/5 tests passed."
 
 frontend:
+  - task: "Z7 Video Embedding"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js, /app/frontend/src/App.css"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Embedded two language-specific videos on Z7 (Betreutes Wohnen) page: German video (Tiny Home Serenity.mp4) and English video (Tiny Home Serenity ENG.mp4). Video displays at bottom center of Z7 page after services section with native browser controls. Implemented responsive video player with max-width 900px, border-radius, shadow effects, and proper styling. Videos switch based on selected language."
+
   - task: "Job Application Form on Stellenangebote Page"
     implemented: true
     working: true
