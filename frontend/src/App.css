@@ -566,6 +566,30 @@ body {
   margin-right: 0.75rem;
 }
 
+/* Video Section for Z7 */
+.video-section {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.z7-video {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 31, 63, 0.15);
+  background-color: #000;
+  outline: none;
+}
+
+.z7-video:focus {
+  outline: 2px solid #001f3f;
+  outline-offset: 4px;
+}
+
 /* Contact Section */
 .contact-section {
   background-color: #e3f2fd;
